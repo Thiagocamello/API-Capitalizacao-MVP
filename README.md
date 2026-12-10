@@ -1,9 +1,9 @@
-# API de Venda Capitalização – MVP
+## 1ª API de Venda Capitalização – MVP
 
 Este projeto simula o ciclo completo de criação e entrega da 1ª API da Capitalização, com foco em Product Discovery, definição de MVP, integração de sistemas e corretores e parceiros conseguirem ter acesso aos produtos da cia, de forma Digital e integrada a seu sistema.
 
 ## 🎯 Objetivo
-Implementar uma API escalável e eficiente para operacionalizar a venda e manutenção dos títulos de capitalização, com foco em digitalização e redução de fricções comerciais.
+Meu foco é transformar demandas dispersas de stakeholders internos e externos em um roadmap priorizado por valor e ROI, alinhando a squad na execução e defendendo junto à diretoria as entregas que trazem maior retorno real para o negócio.
 
 ## 🚀 Resultados Alcançados
 - Fidelização de 80% dos corretores da carteira migrada
