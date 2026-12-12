@@ -5,31 +5,34 @@ Este projeto simula o ciclo completo de criação e entrega da 1ª API da Capita
 ## 🎯 Objetivo
 Meu foco é transformar demandas dispersas de stakeholders internos e externos em um roadmap priorizado por valor e ROI, alinhando a squad na execução e defendendo junto à diretoria as entregas que trazem maior retorno real para o negócio.
 
-## 🧭 Decisão de priorização: por que 17 endpoints na Fase 1 e 23 na Fase 2
+## 🧭 Escopo e contagem: o que foi entregue nesta API
 
-O roadmap tem **40 endpoints mapeados**. A Fase 1 entregou **17**. A escolha não foi por esforço técnico, nem por ordem de pedido das áreas — foi pelo que fecha uma venda.
+**A régua, declarada uma vez:** uma *operação* é uma funcionalidade de negócio (ex.: Angariador); um *endpoint* é um método HTTP (POST, GET, PUT). Angariador é 1 operação e 3 endpoints. É por isso que os números abaixo diferem dos que aparecem em listas de endpoints.
 
-**O critério.** Um corretor só migra para o digital se conseguir fazer a venda inteira pela API. Se ele começar a jornada e travar no meio, volta para o telefone e não há taxa de adoção que se sustente. Então a Fase 1 foi desenhada como o **caminho mínimo que vai do cadastro à venda concluída**, e nada mais:
+| Etapa | Operações | Endpoints | Origem |
+|---|---|---|---|
+| **Pré-venda** | 4 | 7 | Entregues nesta API |
+| **Venda** | 5 | 6 | Entregues nesta API |
+| **Pós-venda** | 7 | 6 | **Já existentes** no site de atendimento do cliente, reaproveitados pela API |
+| **Total disponível na API de venda** | 16 | 19 | 13 endpoints construídos + 6 reaproveitados |
 
-| Elo da jornada | O que a Fase 1 entrega | Por que não dava para cortar |
-|---|---|---|
-| **Pré-venda** | Cadastro de angariador (POST/GET/PUT), atividade da empresa, ponto de venda, parcelamento via cartão | Sem cadastro válido não há proposta. É a porta de entrada — o corretor não existe no sistema sem isso. |
-| **Venda** | Boleto da proposta, pendências, detalhes do documento em PDF, confirmação de pagamento | É o momento em que a venda se concretiza. Sem boleto e sem confirmação de pagamento, não há venda digital. |
-| **Pós-venda mínimo** | Extrato do título, dados de pagamento, endereço, negociação, cobrança | É o que evita o corretor voltar ao telefone no primeiro problema do cliente. Cobre o atendimento essencial. |
+**A distinção importa.** A pós-venda não faz parte da minha entrega: extrato, títulos, dados de pagamento, endereço, negociação e cobrança já existiam como autoatendimento no site de consulta do cliente. A API de venda apenas expõe as mesmas consultas ao parceiro. O que eu construí foram os **13 endpoints de pré-venda e venda** — o caminho que leva do cadastro do corretor à proposta emitida.
 
-**O que ficou para a Fase 2, e por quê.** Três grupos, cada um com um motivo diferente:
+**Por que a pré-venda está dentro da venda.** Porque sem ela não existe venda. O corretor só emite proposta se antes estiver cadastrado como angariador, vinculado a um ponto de venda ativo, com a atividade da empresa válida. São etapas de um mesmo fluxo: a linha de montagem começa no cadastro e termina na proposta emitida.
 
-1. **Dependência de outro sistema.** Sorteios, "Cliente da Sorte", consulta de parcelas pagas/agendadas/inadimplentes e resgate de título dependem de integração com o sistema de sorteios e resgates, que tem calendário próprio. Puxá-los para a Fase 1 acoplaria a entrega da API a um projeto de terceiro — e travaria a primeira venda por causa de um recurso que não bloqueia venda nenhuma.
-2. **Frequência baixa no início.** Condições gerais, parâmetro de negociação, detalhe do título e documento são consultas de uso esporádico. Podem esperar sem custo de adoção.
-3. **Exigem regra de negócio que ainda não estava validada.** Indexar proposta, cancelar proposta e alterar cartão de crédito mexem em estado financeiro do título. Colocá-los no MVP junto com o fluxo principal misturaria dois riscos: o de a integração não funcionar e o de a regra estar errada. Separar permitiu homologar o caminho feliz com 20+ massas antes de abrir as exceções.
+## 🧭 Decisão de priorização
 
-**O que essa decisão custou, e eu sabia disso.** A Fase 1 é menos impressionante em número de endpoints. Em troca, garantiu o que importava: o corretor que entrou no digital conseguiu terminar a venda. É esse o número que aparece em `resultados.md` — **80% de fidelização** da carteira migrada. Uma API com 40 endpoints e nenhuma venda concluída não fideliza ninguém.
+O roadmap tem **36 endpoints mapeados** (19 na Fase 1, 17 na Fase 2). A escolha do que entrou primeiro não foi por esforço técnico, nem por ordem de pedido das áreas — foi pelo que fecha uma venda.
 
-**Como isso foi defendido.** A priorização foi levada à diretoria como escolha explícita, não como corte por falta de prazo: "entregamos o ciclo que fecha a venda, e o resto vai em ondas após a primeira integração estar homologada". Escopo reduzido ao MVP, comunicado com o critério na mão — e não como promessa quebrada.
+**O critério.** Um corretor só migra para o digital se conseguir fazer a venda inteira pela API. Se ele começar a jornada e travar no meio, volta para o telefone e não há taxa de adoção que se sustente. Então a Fase 1 foi desenhada como o **caminho mínimo que vai do cadastro à venda concluída**, e nada mais.
+
+**O que ficou para a Fase 2.** Sorteios e resgate dependem de integração com um sistema de terceiro, com calendário próprio — puxá-los para a Fase 1 travaria a primeira venda por um recurso que não bloqueia venda nenhuma. Consultas de uso esporádico (condições gerais, parâmetro de negociação, detalhe do título, documento) podiam esperar sem custo de adoção. E as operações que mexem em estado financeiro do título (indexar proposta, cancelar proposta, alterar cartão) foram separadas para não misturar dois riscos: o de a integração falhar e o de a regra estar errada. A homologação do caminho principal veio antes das exceções.
+
+**O que a decisão custou.** A Fase 1 é menos impressionante em número de endpoints. Em troca, garantiu o que importava: o corretor que entrou no digital conseguiu terminar a venda. É esse o número que aparece em `resultados.md` — **80% de fidelização** da carteira migrada. Uma API com todos os endpoints e nenhuma venda concluída não fideliza ninguém.
 
 ## 🚀 Resultados Alcançados
 - Fidelização de 80% dos corretores da carteira migrada
-- Integração de mais de 30 operações de pré-venda, venda e pós-venda
+- 13 endpoints construídos de pré-venda e venda (9 operações), sobre 6 endpoints de pós-venda já existentes
 - Ciclo completo: Discovery → MVP → Expansão
 - Processo homologado com mais de 20 massas de dados em JSON
 
